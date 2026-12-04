@@ -1,2 +1,3 @@
-# doit-stay
-두잇 &amp; 스테이 블로그 빌드 (https://jueundev.github.io/doit-stay/, 원본은 비공개 저장소)
+# 두잇 & 스테이
+
+https://jueundev.github.io/doit-stay/ 를 빌드해서 GitHub Pages 에 올리는 저장소입니다. 글과 페이지 원본은 이 저장소에 없습니다.
