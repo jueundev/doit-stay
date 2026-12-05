@@ -75,6 +75,17 @@ jobs:
         env:
           JEKYLL_ENV: "production"
 
+      # 사진 줄이기: 비공개 원본 저장소에는 다듬은 사진(긴 변 1600px, 화질 90)을 그대로 쌓아 두고, 사이트에 올리는 사본만 줄인다.
+      # GitHub Pages 는 사이트가 1GB 를 넘으면 배포가 막혀서다(쿠팡 글 1,380편이면 2.4GB). 300KB 넘는 JPEG 만 긴 변 1200px, 화질 80 으로.
+      - name: Shrink photos for Pages
+        if: steps.due.outputs.go == 'true'
+        run: |
+          command -v mogrify >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          echo "before: $(du -sm _site | cut -f1) MB"
+          find _site/assets/img \( -iname '*.jpg' -o -iname '*.jpeg' \) -size +300k -print0 \
+            | xargs -0 -r -n 50 mogrify -auto-orient -resize '1200x1200>' -quality 80 -strip
+          echo "after: $(du -sm _site | cut -f1) MB"
+
       - name: Upload site artifact
         if: steps.due.outputs.go == 'true'
         uses: actions/upload-pages-artifact@v5
